@@ -1,0 +1,47 @@
+{
+  "canvas": {
+    "width": 800,
+    "height": 600,
+    "backgroundColor": "#87CEEB"
+  },
+  "player": {
+    "startX": 150,
+    "startY": 300,
+    "width": 40,
+    "height": 40,
+    "gravity": 800,
+    "jumpVelocity": -300,
+    "terminalVelocity": 600,
+    "rotationSpeed": 3
+  },
+  "pipes": {
+    "width": 60,
+    "gapHeight": 140,
+    "spacing": 350,
+    "speed": 120,
+    "gapMinY": 100,
+    "gapMaxY": 500,
+    "color": "#2D5016"
+  },
+  "background": {
+    "airplaneCount": 3,
+    "airplaneSpeeds": [30, 50, 80],
+    "cloudCount": 5,
+    "cloudSpeed": 20
+  },
+  "scoring": {
+    "pointsPerPipe": 1,
+    "difficultyIncreaseInterval": 10,
+    "speedIncrement": 10,
+    "gapDecrement": 5
+  },
+  "audio": {
+    "jumpVolume": 0.3,
+    "gameOverVolume": 0.5,
+    "enabled": true
+  },
+  "timing": {
+    "targetFPS": 60,
+    "maxDeltaTime": 50
+  }
+}
