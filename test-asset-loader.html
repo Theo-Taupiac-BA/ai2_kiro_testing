@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Loader Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #1a1a1a;
+            color: white;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success {
+            background-color: #2D5016;
+        }
+        .error {
+            background-color: #8B0000;
+        }
+        .info {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Asset Loader Test</h1>
+    <div id="results"></div>
+    
+    <script type="module">
+        import { assetLoader } from './assetLoader.js';
+        
+        const resultsDiv = document.getElementById('results');
+        
+        function addResult(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `test-result ${type}`;
+            div.textContent = message;
+            resultsDiv.appendChild(div);
+        }
+        
+        async function runTests() {
+            addResult('Starting asset loader tests...', 'info');
+            
+            try {
+                // Test loading all assets
+                await assetLoader.loadAll((progress) => {
+                    console.log(`Loading progress: ${progress}%`);
+                });
+                
+                addResult('✓ Asset loading completed', 'success');
+                
+                // Check each asset
+                const assets = ['ghost', 'airplane', 'jumpSound', 'gameOverSound'];
+                
+                for (const key of assets) {
+                    const asset = assetLoader.get(key);
+                    const isLoaded = assetLoader.isLoaded(key);
+                    
+                    if (isLoaded && asset) {
+                        addResult(`✓ ${key}: Loaded successfully`, 'success');
+                    } else {
+                        addResult(`✗ ${key}: Failed to load`, 'error');
+                    }
+                }
+                
+                // Check fallback status
+                if (assetLoader.shouldUseFallbackGraphics()) {
+                    addResult('⚠ Fallback graphics enabled due to failed assets', 'error');
+                } else {
+                    addResult('✓ All graphics loaded, no fallback needed', 'success');
+                }
+                
+                // Show failed assets if any
+                const failedAssets = assetLoader.getFailedAssets();
+                if (failedAssets.length > 0) {
+                    addResult(`Failed assets: ${JSON.stringify(failedAssets)}`, 'error');
+                }
+                
+            } catch (error) {
+                addResult(`✗ Test failed: ${error.message}`, 'error');
+                console.error(error);
+            }
+        }
+        
+        runTests();
+    </script>
+</body>
+</html>
